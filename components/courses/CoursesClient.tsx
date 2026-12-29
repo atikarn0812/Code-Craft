@@ -127,7 +127,7 @@ function CoursesClient({ courses, categories, initialCategory }: coursesType) {
             <Link
               href={`/courses/${item.id}`}
               key={item.id}
-              className="bg-slate-950/80 relative overflow-hidden text-white rounded-2xl w-full shadow-sm dark:shadow-white shadow-black  transition-transform duration-300 ease-out hover:scale-103 hover:shadow-none hover:border-2 hover:border-blue-600"
+              className="bg-slate-950/80 relative overflow-hidden text-white rounded-2xl w-full shadow-sm dark:shadow-white shadow-black  transition-transform duration-300 ease-out hover:scale-103 hover:shadow-[0_0_7px] hover:shadow-blue-600  "
             >
               <Image
                 src={item.image}
