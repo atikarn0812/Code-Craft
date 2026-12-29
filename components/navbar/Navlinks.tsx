@@ -15,11 +15,12 @@ function Navlinks() {
   // const [selectIndex, setSelectIndex] = useState(0);
   return (
     <>
-      {/* มือถือ */}
+      {/*//// มือถือ ////*/}
       <div className="md:hidden">
         <button onClick={() => toggleLinks()}>
           <CiMenuBurger />
         </button>
+        {/* จะเเสดงต่อเมื่อ statuslinks เป็นจริง  */}
         {statuslinks && (
           <div className="fixed inset-30 top-0 z-50 right-0 h-full bg-white dark:bg-slate-800 shadow-2xl p-3">
             <div className="flex justify-between border-b py-3.5">
@@ -53,7 +54,7 @@ function Navlinks() {
         )}
       </div>
 
-      {/* md */}
+      {/*///// md //////*/}
       <div className="hidden md:flex gap-6">
         {links.map((item, index) => {
           const Icon = item.icon;

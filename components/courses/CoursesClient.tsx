@@ -7,7 +7,7 @@ import { FaBook } from "react-icons/fa";
 import { FaClock } from "react-icons/fa";
 import { formatDuration } from "@/utils/formatDuration";
 import Link from "next/link";
-import ProgressBar from "../ProgressBar";
+import CourseProgress from "./CourseProgress";
 import { getProgress, ProgressMap } from "@/utils/progress";
 import { calcPercent } from "@/utils/calcPercent";
 
@@ -18,6 +18,7 @@ interface coursesType {
 }
 function CoursesClient({ courses, categories, initialCategory }: coursesType) {
   const [selectedCategory, setSelectedCategory] = useState(
+    // ต้องเป็นจริงทั้ง2เงื่อนไขถึงจะ return initialCategory ถ้าไม่มี initialCategory อยู่เลยจะ return ทั้งหมด
     initialCategory && categories.includes(initialCategory)
       ? initialCategory
       : "ทั้งหมด",
@@ -41,6 +42,7 @@ function CoursesClient({ courses, categories, initialCategory }: coursesType) {
 
     return matchesCategory && matchesSearch;
   });
+  // ตอนเปิดหน้าคอร์ส ให้ไปอ่านว่าเรียนบทไหนจบแล้วบ้างจาก localStorage แล้วเอามาเก็บใน state progress เพื่อให้การ์ดแต่ละใบแสดงหลอดความคืบหน้าถูกต้อง
   const [progress, setProgress] = useState<ProgressMap>({});
   useEffect(() => {
     const saved = getProgress();
@@ -102,6 +104,7 @@ function CoursesClient({ courses, categories, initialCategory }: coursesType) {
           const totalMinutes = item.coursesDtl.reduce(
             (sum, lesson) =>
               sum +
+              // ง่ายเช็คว่า lesson.duration type ของมันเป็น number มั้ย
               (typeof lesson.duration === "number"
                 ? lesson.duration
                 : parseInt(lesson.duration, 10) || 0),
@@ -111,6 +114,7 @@ function CoursesClient({ courses, categories, initialCategory }: coursesType) {
           const done = progress[item.id] ?? [];
           const completedMinutes = item.coursesDtl.reduce((sum, lesson) => {
             const lessonId = String(lesson.id);
+            // กำหนดเป็นเเบบนี้เพื่อที่จะกำหนด type เฉยๆจริงๆเอา lesson.id ไปใส่เลยก็ได้เเต่มันเเจ้งเตือนให้ใส่
             const mins =
               typeof lesson.duration === "number"
                 ? lesson.duration
@@ -123,7 +127,7 @@ function CoursesClient({ courses, categories, initialCategory }: coursesType) {
             <Link
               href={`/courses/${item.id}`}
               key={item.id}
-              className="bg-slate-950/80 relative overflow-hidden text-white rounded-2xl w-full shadow-lg border-2 border-blue-600 transition-transform duration-300 ease-out hover:scale-103"
+              className="bg-slate-950/80 relative overflow-hidden text-white rounded-2xl w-full shadow-sm dark:shadow-white shadow-black  transition-transform duration-300 ease-out hover:scale-103 hover:shadow-none hover:border-2 hover:border-blue-600"
             >
               <Image
                 src={item.image}
@@ -153,7 +157,7 @@ function CoursesClient({ courses, categories, initialCategory }: coursesType) {
                     {formatDuration(totalMinutes)}
                   </p>
                 </div>
-                <ProgressBar percent={percent} />
+                <CourseProgress percent={percent} />
               </div>
             </Link>
           );

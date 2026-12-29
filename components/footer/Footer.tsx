@@ -46,7 +46,13 @@ async function Footer() {
           {categoriess.map((url, index) => (
             <Link
               key={index}
+              // Next.js เห็นว่ามี ?category=${encodeURIComponent(url)}ต่อท้าย URL จึงแพ็กก้อนนั้นเป็น searchParams แล้วส่งให้ page.tsx โฟรเดอร์ my-courses
+              // ?category=...: เครื่องหมาย ? คือจุดเริ่มของ Query String (พารามิเตอร์ต่อท้าย URL) ส่วน category คือชื่อคีย์ที่คุณตั้งเองว่า "เดี๋ยวปลายทางให้มารอรับชื่อนี้นะ"
+              // encodeURIComponent(url): ตัวแปลงข้อความให้ปลอดภัยสำหรับแปะบน URL เช่น ถ้าค่าที่ส่งมีช่องว่าง, เครื่องหมาย &, / หรืออักขระพิเศษ มันจะแปลงเป็นรหัส URL (เช่น ช่องว่างเป็น %20) เพื่อไม่ให้เบราว์เซอร์เข้าใจผิดว่า URL ขาดกลางคัน
+              // encodeURIComponent = เปลี่ยนตัวอักษรที่ใส่ใน URL ไม่ได้หรือมีความหมายพิเศษ ให้เป็นรหัส %xx เพื่อให้ค่าไปถึงปลายทางครบถ้วน
+              // หลักการเดียวกับตอนทำ dynamice "รับค่าจาก URL แล้วเอามาเปลี่ยนสิ่งที่แสดงในหน้า" แค่เปลี่ยนจาก ชิ้นส่วนของเส้นทาง (Path) มาเป็น ตัวกรองต่อท้าย (Query String)
               href={`/my-courses?category=${encodeURIComponent(url)}`}
+              // อารมเหมือนส่งเเละเปิด ?category=${categories}
               className="flex flex-col text-slate-700 dark:text-slate-300 text-base transition duration-300 ease-out hover:text-blue-600"
             >
               {url}

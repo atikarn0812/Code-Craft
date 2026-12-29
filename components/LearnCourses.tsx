@@ -6,7 +6,7 @@ import { MdSlowMotionVideo } from "react-icons/md";
 import { formatDuration } from "@/utils/formatDuration";
 import { FaBook, FaClock, FaCheckCircle } from "react-icons/fa";
 import { calcPercent } from "@/utils/calcPercent";
-import ProgressBar from "./ProgressBar";
+import CourseProgress from "./courses/CourseProgress";
 import { getProgress, saveCourseProgress } from "@/utils/progress";
 
 function LearnCourses({ coursesFind }: { coursesFind: courses }) {
@@ -46,8 +46,10 @@ function LearnCourses({ coursesFind }: { coursesFind: courses }) {
   //     .filter((lesson) => completedIds.includes(lesson.id))
   //     .reduce((sum, lesson) => sum + (parseInt(lesson.duration, 10) || 0), 0);
 
+  // หาค่าผลรวมจากคอร์สที่เรียนจบเเล้ว
   const completedMinutes = lessons.reduce((sum, lesson) => {
     if (!completedIds.includes(String(lesson.id))) return sum;
+    // ถ้าไม่มี lesson.id อยู่ใน completedIds สั่ง return จบการทำงานรอบนั้นๆ เพราะเราต้องการสิ่งที่มีเพื่อหาผลรวม
     const mins =
       typeof lesson.duration === "number"
         ? lesson.duration
@@ -59,11 +61,14 @@ function LearnCourses({ coursesFind }: { coursesFind: courses }) {
   //     totalMinutes > 0 ? Math.round((completedMinutes / totalMinutes) * 100) : 0;
   const progressPercent = calcPercent(completedMinutes, totalMinutes);
 
+  // เป็นการเช็คว่า currentLesson ถ้ามันมีจริง จะมาเช็คว่าข้างใน completedIds  มีcurrentLesson.id ถ้ามี
+  // เราจะไปเข้าเงื่อนไขว่าถ้ามันมี currentLesson.id อยู่ข้างใน completedIds ให้เเสดงว่าเรียนจบ เละเป็น bg สีเขียว
   const isCurrentCompleted = currentLesson
     ? completedIds.includes(String(currentLesson.id))
     : false;
 
   const [loaded, setLoaded] = useState(false);
+  // หน้าวาดครั้งแรก completedIds = [] ถ้า effect บันทึกทำงานทันที จะเอา [] ไปเขียนทับของเก่าก่อนที่ effect โหลดจะได้อ่าน loaded คือกุญแจที่ล็อกการบันทึกไว้ จนกว่าจะโหลดของเก่าเข้า state เสร็จ
 
   // เปิดหน้า: โหลดของเก่า
   useEffect(() => {
@@ -81,7 +86,7 @@ function LearnCourses({ coursesFind }: { coursesFind: courses }) {
   }, [completedIds, loaded, coursesFind.id]);
   return (
     <div className=" ">
-      <div className="max-w-5xl w-full mx-auto px-6 pt-20 pb-5 flex flex-col md:grid grid-cols-12 gap-3 md:items-start ">
+      <div className="flex flex-col md:grid grid-cols-12 gap-3  max-w-5xl w-full mx-auto px-6 pt-20 pb-5 md:items-start ">
         {currentLesson && (
           <div className="col-span-6 w-full flex flex-col gap-y-2.5 ">
             <div className="flex flex-col md:flex-row md:justify-between">
@@ -139,7 +144,7 @@ function LearnCourses({ coursesFind }: { coursesFind: courses }) {
                 </p>
               </div>
             </div>
-            <ProgressBar percent={progressPercent} />
+            <CourseProgress percent={progressPercent} />
 
             {lessons.map((item: CourseDetail, index) => {
               const isFocus = islearn === index;

@@ -1,3 +1,5 @@
+// component วาดหลอด + ข้อความ "กำลังเรียน X%" รับแค่ percent
+// percent มันคือค่าที่ได้จากหาผลรวมเเละ หาร%
 function CourseProgress({ percent }: { percent: number }) {
   return (
     <div className="flex flex-col gap-y-1">
@@ -8,7 +10,7 @@ function CourseProgress({ percent }: { percent: number }) {
         />
       </div>
       <p className="text-xs text-slate-500">
-        {percent === 100 ? "✓ เรียนจบแล้ว" : `กำลังเรียน ${percent}%`}
+        {percent === 100 ? "✓ เรียนจบแล้ว " : `กำลังเรียน ${percent}%`}
       </p>
     </div>
   );

@@ -11,7 +11,7 @@ import { RiNextjsFill } from "react-icons/ri";
 
 function WhyChoose() {
   return (
-    <div className=" py-9">
+    <div className=" pt-9 pb-4">
       <div className="grid grid-cols-7 pb-6 text-2xl md:text-3xl lg:text-5xl animate-bounce ">
         <div className="col-span-1 flex justify-center ">
           <FaHtml5 className="text-orange-500" />
@@ -37,8 +37,8 @@ function WhyChoose() {
         </div>
       </div>
       <div className="flex justify-center text-xl md:text-3xl font-semibold gap-2.5">
-        <h3 className="">Why Choose</h3>
-        <h3 className=" text-blue-600">Code Craft</h3>
+        <h3>Why Choose</h3>
+        <h3 className="text-blue-600">Code Craft</h3>
       </div>
       <div className="w-full flex justify-center py-1.5">
         <p className="text-center text-sm md:text-base w-150">

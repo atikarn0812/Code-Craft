@@ -1,7 +1,5 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
-// import { useEffect, useState } from "react";
 
 function Herobar() {
   return (
@@ -14,7 +12,7 @@ function Herobar() {
           height={1080}
           className="w-full h-100 object-cover "
         />
-      </div>{" "}
+      </div>
       <div className="absolute  inset-0 top-37 md:top-30 lg:top-35  z-30 max-w-5xl mx-auto w-full px-6 flex flex-col gap-y-3.5">
         <div>
           <h1 className="text-white font-bold text-xl md:text-2xl lg:text-4xl ">
